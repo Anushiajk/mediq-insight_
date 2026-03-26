@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor Dashboard | MediQ-Insight</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="nav animate-in">
+            <h1>MediQ-Insight <span
+                    style="font-size: 0.5em; background: var(--border-glass); padding: 4px 8px; border-radius: 4px; vertical-align: middle;">MD</span>
+            </h1>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <span style="color: var(--primary); font-weight: 600;">Dr. Specialist</span>
+                <button onclick="logout()" style="padding: 8px 16px; font-size: 0.9rem;">Logout</button>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Left Column: Core Analysis -->
+            <div class="animate-in" style="display: flex; flex-direction: column; gap: 2rem;">
+                <div class="glass-panel">
+                    <h2>Rapid Report Analysis</h2>
+                    <div class="magic-dropzone" id="dropzone" onclick="document.getElementById('reportFile').click()">
+                        <i class="fas fa-microscope"></i>
+                        <div>
+                            <p style="font-weight: 600;">Drop Lab PDF to Analyze</p>
+                            <p style="color: var(--text-sec); font-size: 0.9rem;">Instant abnormality detection</p>
+                        </div>
+                        <input type="file" id="reportFile" accept=".pdf" style="display: none;">
+                    </div>
+                </div>
+
+                <div class="glass-panel">
+                    <h2>Detected Abnormalities</h2>
+                    <div id="abnormalityList">
+                        <p style="color: var(--text-sec); text-align: center; padding: 2rem;">No report processed.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Patient Context & Anatomy -->
+            <div class="animate-in" style="display: flex; flex-direction: column; gap: 2rem; animation-delay: 0.2s;">
+
+                <div class="glass-panel">
+                    <h2>Clinical Recommendation</h2>
+                    <p id="recommendationText" style="color: var(--text-sec);">AI-suggested next steps will appear here.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            setupDropzone();
+        });
+    </script>
+</body>
+
+</html>

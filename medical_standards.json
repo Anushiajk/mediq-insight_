@@ -1,0 +1,73 @@
+{
+    "tests": [
+        {
+            "name": "Glucose",
+            "aliases": ["Blood Sugar", "Fasting Glucose", "Serum Glucose"],
+            "loinc": "2345-7",
+            "snomed": "434910001",
+            "units": ["mg/dL", "mmol/L"],
+            "reference_ranges": {
+                "mg/dL": {"low": 70, "high": 99},
+                "mmol/L": {"low": 3.9, "high": 5.5}
+            },
+            "system": "Endocrine/Metabolic",
+            "impact": "Pancreas",
+            "explanation": "Glucose is your body's primary source of energy. Maintaining stable levels is crucial for preventing fatigue and long-term metabolic issues."
+        },
+        {
+            "name": "Hemoglobin",
+            "aliases": ["Hb", "Hgb"],
+            "loinc": "718-7",
+            "snomed": "259695003",
+            "units": ["g/dL", "g/L"],
+            "reference_ranges": {
+                "g/dL": {"low": 13.5, "high": 17.5},
+                "g/L": {"low": 135, "high": 175}
+            },
+            "system": "Hematologic",
+            "impact": "Circulatory System",
+            "explanation": "Hemoglobin is the protein in red blood cells that carries oxygen. Low levels can cause fatigue and shortness of breath."
+        },
+        {
+            "name": "Cholesterol, Total",
+            "aliases": ["Total Cholesterol", "CHOL"],
+            "loinc": "2093-3",
+            "snomed": "12143007",
+            "units": ["mg/dL", "mmol/L"],
+            "reference_ranges": {
+                "mg/dL": {"low": 100, "high": 199},
+                "mmol/L": {"low": 2.6, "high": 5.2}
+            },
+            "system": "Cardiovascular/Lipid",
+            "impact": "Heart",
+            "explanation": "Cholesterol is a waxy substance used by your body to build cells. Too much can lead to buildup in your arteries."
+        },
+        {
+            "name": "Albumin",
+            "aliases": ["ALB"],
+            "loinc": "1751-7",
+            "snomed": "259599002",
+            "units": ["g/dL", "g/L"],
+            "reference_ranges": {
+                "g/dL": {"low": 3.4, "high": 5.4},
+                "g/L": {"low": 34, "high": 54}
+            },
+            "system": "Hepatic/Renal",
+            "impact": "Liver",
+            "explanation": "Albumin is a protein produced by the liver that keeps fluid from leaking out of your blood vessels."
+        },
+        {
+            "name": "Blood Pressure, Systolic",
+            "aliases": ["Systolic BP", "BP Systolic"],
+            "loinc": "8480-6",
+            "snomed": "271649006",
+            "units": ["mmHg"],
+            "reference_ranges": {
+                "mmHg": {"low": 90, "high": 120}
+            },
+            "system": "Cardiovascular",
+            "impact": "Heart",
+            "explanation": "Systolic blood pressure measures the pressure in your arteries when your heart beats."
+        }
+    ]
+}

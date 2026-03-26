@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Patient Dashboard | MediQ-Insight</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <div class="nav animate-in">
+            <h1>MediQ-Insight</h1>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <span id="userNameDisplay" style="color: var(--text-sec);">Patient</span>
+                <button onclick="logout()" style="padding: 8px 16px; font-size: 0.9rem;">Logout</button>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Left Column: Reports & Insights -->
+            <div class="animate-in" style="display: flex; flex-direction: column; gap: 2rem;">
+                <!-- Magic Dropzone -->
+                <div class="glass-panel" id="uploadPanel">
+                    <h2>Upload Lab Report</h2>
+                    <div class="magic-dropzone" id="dropzone" onclick="document.getElementById('reportFile').click()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <div>
+                            <p style="font-weight: 600;">Drag & Drop your PDF here</p>
+                            <p style="color: var(--text-sec); font-size: 0.9rem;">or click to browse</p>
+                        </div>
+                        <input type="file" id="reportFile" accept=".pdf" style="display: none;">
+                        <div class="visual-loader" id="uploadLoader"></div>
+                    </div>
+                    <div id="uploadStatus" style="margin-top: 1.5rem; text-align: center; color: var(--primary);"></div>
+                </div>
+
+                <!-- InsightsCard -->
+                <div class="glass-panel" id="insightsCard">
+                    <h2>AI Health Insights</h2>
+                    <p id="recommendationText" style="color: var(--text-sec);">Upload a report to see your personalized
+                        health summary.</p>
+                </div>
+
+                <!-- Trend Chart -->
+                <div class="glass-panel">
+                    <h2>Health Trends</h2>
+                    <div class="chart-container">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Anatomy & History -->
+            <div class="animate-in" style="display: flex; flex-direction: column; gap: 2rem; animation-delay: 0.2s;">
+
+                <!-- History -->
+                <div class="glass-panel">
+                    <h2>Recent Reports</h2>
+                    <div id="historyList">
+                        <p style="color: var(--text-sec);">No history found.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            setupDropzone();
+            loadHistory();
+        });
+    </script>
+</body>
+
+</html>
